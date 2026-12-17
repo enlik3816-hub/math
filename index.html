@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Математика · Қайталау және бақылау</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#1B36B0;
+  --brand-soft:#eef1fb;
+  --accent:#c92a2a;
+  --bg:#f4f5f8;
+  --surface:#ffffff;
+  --surface-2:#f8f9fc;
+  --ink:#14172a;
+  --muted:#5c627a;
+  --line:#dde1ec;
+  --ok:#146c43;
+  --ok-bg:#edf7f1;
+  --ok-line:#b9e2c9;
+  --no:#a61e1e;
+  --no-bg:#fdf0f0;
+  --no-line:#f2c6c6;
+  --warn:#7c5a00;
+  --warn-bg:#fff8e1;
+  --warn-line:#f0dc98;
+  --a:#1971c2;
+  --b:#b06d00;
+  --c:#b42318;
+  --r:8px;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --brand:#5b78ff;
+  --brand-soft:#1d2445;
+  --accent:#f04e4e;
+  --bg:#0d101c;
+  --surface:#14182a;
+  --surface-2:#1a1f36;
+  --ink:#e9ecf7;
+  --muted:#9aa2c0;
+  --line:#282f4e;
+  --ok:#5ad19a;
+  --ok-bg:#102920;
+  --ok-line:#1f523e;
+  --no:#ff7b7b;
+  --no-bg:#2e161b;
+  --no-line:#5c2832;
+  --warn:#ffd166;
+  --warn-bg:#2b2310;
+  --warn-line:#594619;
+  --a:#69b3ff;
+  --b:#ffb84d;
+  --c:#ff6b6b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+
+/* Topbar */
+header{
+  position:sticky;top:0;z-index:20;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  padding:0 18px;
+  height:56px;
+  display:flex;align-items:center;gap:12px;
+}
+.brand-mark{
+  width:28px;height:28px;border-radius:6px;
+  background:var(--brand);color:#fff;
+  display:grid;place-items:center;
+  font-weight:700;font-size:15px;flex-shrink:0;
+}
+header h1{font-size:15px;font-weight:700;margin:0;letter-spacing:-0.01em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role-tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;padding:2px 7px;border-radius:4px;background:var(--brand-soft);color:var(--brand);border:1px solid var(--line)}
+.who{font-size:13px;color:var(--muted);max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.who{display:none}}
+
+/* Layout */
+main{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+.narrow{max-width:420px;margin:48px auto}
+
+/* Buttons & Inputs */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px 13px;border-radius:var(--r);
+  border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-size:13.5px;font-weight:500;
+  cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s;
+}
+.btn:hover{background:var(--surface-2);border-color:var(--muted)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--no);border-color:var(--no-line);background:var(--no-bg)}
+.btn.danger:hover{filter:brightness(0.97)}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn.icon{padding:6px 9px}
+
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=search],input:not([type]),select,textarea{
+  padding:8px 11px;border-radius:var(--r);
+  border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-size:14px;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+textarea{resize:vertical;min-height:36px;width:100%}
+
+/* Surface / Panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:14px 0}
+.panel-head{
+  padding:11px 16px;background:var(--surface-2);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.panel-head h2,.panel-head h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em}
+.sec-num{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:1px 7px;border-radius:4px;margin-right:8px}
+.pad{padding:16px}
+
+/* Notices */
+.note{padding:10px 14px;border-radius:var(--r);font-size:13.5px;margin:12px 0;border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+.note.info{border-color:var(--line);background:var(--surface);color:var(--muted)}
+.err{color:var(--no);font-size:13px;min-height:18px}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tab{
+  padding:9px 14px;font-size:13.5px;font-weight:500;
+  color:var(--muted);background:none;border:none;
+  border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;
+}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+
+/* KPI Strip */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.kpi .lbl{font-size:12px;color:var(--muted);font-weight:500}
+.kpi .val{font-size:22px;font-weight:700;margin-top:2px;letter-spacing:-0.02em}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Toolbar */
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.toolbar .grow{flex:1;min-width:180px}
+
+/* Rows (student home) */
+.row{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 16px;border-top:1px solid var(--line);
+  cursor:pointer;transition:background .1s;
+}
+.row:first-of-type{border-top:none}
+.row:hover{background:var(--surface-2)}
+.row.static{cursor:default}.row.static:hover{background:var(--surface)}
+.row .title{flex:1;font-size:14px}
+.row .meta{font-size:12.5px;color:var(--muted)}
+.chk{width:18px;height:18px;border:1.5px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* Progress bar */
+.pbar{height:5px;background:var(--line);border-radius:99px;overflow:hidden;width:100%;max-width:120px}
+.pbar>i{display:block;height:100%;background:var(--brand)}
+.pbar.ok>i{background:var(--ok)}
+
+/* Badges */
+.lv{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11.5px;font-weight:700;border:1px solid transparent;vertical-align:middle;margin-right:6px}
+.lv.A{color:var(--a);border-color:currentColor}
+.lv.B{color:var(--b);border-color:currentColor}
+.lv.C{color:var(--c);border-color:currentColor}
+.st{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.st.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.st.no{background:var(--no-bg);color:var(--no);border-color:var(--no-line)}
+.st.redo{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+
+/* Problems */
+.prob{padding:14px 16px;border-top:1px solid var(--line)}
+.prob:first-child{border-top:none}
+.prob.ok{background:var(--ok-bg)}
+.prob.no{background:var(--no-bg)}
+.prob-q{font-size:14.5px;margin-bottom:10px}
+.prob-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prob-act input{width:200px;max-width:100%}
+.fb-inline{margin-top:10px;padding:8px 11px;border-left:3px solid var(--brand);background:var(--surface);border-radius:0 4px 4px 0;font-size:13px}
+.fb-inline.redo{border-left-color:var(--warn)}
+
+/* Tables */
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{border-top:none;background:var(--surface-2);color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap}
+tbody tr:hover{background:var(--surface-2)}
+.q-cell{max-width:290px;font-size:13px;line-height:1.4}
+.ans-ref{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* Forms */
+.form-grid{display:grid;gap:12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+.field{display:grid;gap:5px}
+.field label{font-size:12.5px;font-weight:600;color:var(--muted)}
+.chk-group{display:flex;gap:12px;flex-wrap:wrap}
+.chk-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;font-size:13.5px;background:var(--surface)}
+
+/* Quick comment chips */
+.quick-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.qchip{font-size:11.5px;padding:2px 7px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--muted);cursor:pointer}
+.qchip:hover{border-color:var(--brand);color:var(--brand)}
+
+.back{margin-bottom:12px}
+.page-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+.page-title h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em}
+.muted{color:var(--muted);font-size:13px}
+.toast{
+  position:fixed;bottom:18px;right:18px;z-index:50;
+  background:var(--ink);color:var(--surface);
+  padding:9px 14px;border-radius:var(--r);font-size:13px;font-weight:500;
+  opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;
+}
+.toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-mark">M</div>
+  <h1 id="ttl">Математика · қайталау</h1>
+  <span id="roleTag" class="role-tag" hidden>Мұғалім</span>
+  <span id="who" class="who"></span>
+  <button id="th" class="btn icon" title="Тақырыпты ауыстыру">Түс</button>
+  <button id="out" class="btn sm" hidden>Шығу</button>
+</header>
+<main id="v"></main>
+<div id="toast" class="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ========== БАПТАУ ========== */
+const TEACHER_EMAIL="enlik3816@gmail.com";
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyC_Tn2YNMzJttRMLCY8ePqXjLYrucIgSw8",
+  authDomain:"math1-bc95f.firebaseapp.com",
+  projectId:"math1-bc95f",
+  appId:"1:707955502835:web:2cd7f754a3cf781bdf5186"
+};
+
+/* ========== ТАҚЫРЫПТАР ========== */
+const SEC=[
+['САНДАР',['Түбірлерге амалдар қолдану','Санды және әріпті өрнектерді ықшамдау','Дәрежеге амалдар қолдану','Алгебралық өрнектерді ықшамдау','Қысқаша көбейту формуласы','Көпмүшені жіктеу','Күрделі радикал']],
+['ТЕҢДЕУЛЕР',['Сызықтық теңдеулер','Квадраттық теңдеулер','Бөлшек-рационал теңдеулер','Иррационал теңдеулер','Модуль теңдеулер','Жоғары дәрежелі теңдеулер','Көрсеткіштік теңдеулер']],
+['ТЕҢСІЗДІКТЕР',['Сызықтық теңсіздіктер және жүйесі','Квадраттық теңсіздіктер және жүйесі','Бөлшек-рационал теңсіздіктер және жүйесі','Иррационал теңсіздіктер және жүйесі','Модуль теңсіздіктер және жүйесі','Жоғары дәрежелі теңсіздіктер және жүйесі','Көрсеткіштік теңдеулер және теңсіздіктер жүйесі']],
+['ЛОГАРИФМ',['Логарифм қасиеттері','Логарифмдік өрнектерді ықшамдау','Логарифмдік теңдеулер','Логарифмдік теңсіздіктер және жүйесі']],
+['ТРИГОНОМЕТРИЯ',['Тригонометриялық қатынастар','Бұрыштың градустық және радиандық өлшемі','Негізгі тригонометриялық тепе-теңдік','Келтіру формулалары','Формулалар','Кері тригонометриялық функциялар','Тригонометриялық теңдеулер','Тригонометриялық теңсіздіктер','Тригонометриялық теңсіздіктер жүйесі']],
+['ТІЗБЕКТЕР',['Тізбек және рекурентті тізбек','Арифметикалық прогрессия','Геометриялық прогрессия','Аралас прогрессия']],
+['ТУЫНДЫ',['Қарапайым функцияның туындысы','Күрделі функцияның туындысы','Туындының физикалық мағынасы','Туындының геометриялық мағынасы','Туынды арқылы функцияны зерттеу','Функцияның ең үлкен және ең кіші мәндері']],
+['ИНТЕГРАЛ',['Алғашқы функция','Анықталмаған интеграл','Айнымалы алмастыру әдісімен интегралдау','Бөліктеп интегралдау','Анықталған интеграл','Модуль таңбасы бар интеграл','Интегралдың геометриялық мағынасы']]];
+const TOP=[];SEC.forEach((s,i)=>s[1].forEach((t,j)=>TOP.push({id:`${i+1}.${j+1}`,sec:i,name:t})));
+
+/* ========== ЕСЕПТЕР ========== */
+const PROBLEMS={
+'6.2':[{"l": "A", "q": "Егер a₄ = −3, d = 5 болса, 47-ге тең арифметикалық прогрессия мүшесінің нөмірін табыңыз.", "a": ["14"]}, {"l": "A", "q": "Егер a₆ = 23, a₁₁ = 48 болса, арифметикалық прогрессияның бірінші мүшесін табыңыз.", "a": ["-2"]}, {"l": "A", "q": "Арифметикалық прогрессияны құрайтын үш санның қосындысы 111-ге тең. Екінші сан біріншіден 5 есе артық. Бірінші санды табыңыз.", "a": ["7.4"]}, {"l": "A", "q": "7/12; 0,55; … арифметикалық прогрессияның бірінші теріс мүшесін табыңыз.", "a": ["-1/60"]}, {"l": "A", "q": "a₁ = −√2, d = 1 + √2 арифметикалық прогрессиясындағы a₇ табыңыз. (√2 деп жазыңыз, мысалы 3+4√2)", "a": ["6+5√2", "5√2+6", "6+5*√2", "6+5sqrt(2)"]}, {"l": "A", "q": "aₙ = 4n + 1 арифметикалық прогрессияның алғашқы он мүшесінің қосындысын табыңыз.", "a": ["230"]}, {"l": "A", "q": "−63; −58; … арифметикалық прогрессиясындағы оның барлық теріс мүшелерінің қосындысын табыңыз.", "a": ["-429"]}, {"l": "A", "q": "a₉ = 6 арифметикалық прогрессиясындағы S₁₇ табыңыз.", "a": ["102"]}, {"l": "A", "q": "a₃ = 8, a₄ = 5, Sₙ = 28 арифметикалық прогрессиясындағы n-ді табыңыз.", "a": ["8"]}, {"l": "A", "q": "S₃ = 30, S₅ = 75, Sₙ = 105 арифметикалық прогрессиясындағы n-ді табыңыз.", "a": ["6"]}, {"l": "A", "q": "6-ға еселі және 70-тен аспайтын барлық натурал сандардың қосындысын табыңыз.", "a": ["396"]}, {"l": "A", "q": "a₁ = −5, S₂₃ = 1909 арифметикалық прогрессиясындағы d-ны табыңыз.", "a": ["8"]}, {"l": "A", "q": "Турист бірінші сағатта 800 м биіктікке жетті, ал әрбір келесі сағатта алғашқыға қарағанда 25 м кем көтерілді. Ол 5 700 м биіктікке қанша сағат ішінде жетеді? (сағат санын жазыңыз)", "a": ["8"]}, {"l": "A", "q": "−9/4 − 31/12 − 35/12 − … − 45/4 есептеңіз.", "a": ["-189"]}, {"l": "A", "q": "Арифметикалық прогрессияда 10 мүше бар. Жұп нөмірлері бар мүшелердің қосындысы 25, ал тақ нөмірлері бар мүшелердің қосындысы 10-ға тең. Прогрессияның жетінші мүшесін табыңыз.", "a": ["8"]}, {"l": "B", "q": "Өспелі арифметикалық прогрессияның екінші, төртінші және алтыншы мүшелерінің қосындысы 15-ке тең, ал осы прогрессияның үшінші және бесінші мүшелерінің квадраттарының қосындысы 58-ге тең. Осы прогрессияның жетінші мүшесін анықтаңыз.", "a": ["11"]}, {"l": "B", "q": "Кемімелі арифметикалық прогрессияның екінші және үшінші мүшелерінің көбейтіндісі 21-ге тең, ал осы прогрессияның алғашқы жеті мүшесінің қосындысы (−7)-ге тең. Прогрессияның бесінші мүшесін анықтаңыз.", "a": ["-5"]}, {"l": "B", "q": "a₂ + a₅ − a₃ = 10 және a₁ + a₆ = 17 арифметикалық прогрессиясы берілген. a₁-ді табыңыз.", "a": ["1"]}, {"l": "B", "q": "5a₁ + 10a₅ = 0 және S₄ = 14 арифметикалық прогрессиясы берілген. (a₁·d)-ны табыңыз.", "a": ["-24"]}, {"l": "B", "q": "S₅ − S₂ − a₅ = 0,1 және S₄ + a₇ = 0,1 арифметикалық прогрессиясы берілген. (a₁ − d)-ны табыңыз.", "a": ["-1"]}, {"l": "B", "q": "Арифметикалық прогрессияның бірінші және екінші мүшелерінің қосындысы, алғашқы үш мүшесінің қосындысының 60%-ына тең. Егер оның үшінші мүшесі 12-ге тең болса, прогрессияның бірінші мүшесін анықтаңыз.", "a": ["8"]}, {"l": "B", "q": "a₁ + a₂ + a₃ = 30, a₆ − a₄ = −4, aₙ = −10 арифметикалық прогрессиясындағы n қанша?", "a": ["12"]}, {"l": "B", "q": "Арифметикалық прогрессияның үшінші мүшесі екіншісінен үш есе артық, ал барлық мүшелерінің қосындысы үшіншіден 40 есе артық. Мүшелердің санын табыңыз.", "a": ["12"]}, {"l": "B", "q": "Екі арифметикалық прогрессия берілген: 1) a₁ = 7, a₅ = −5; 2) a₁ = 0, aₙ = 3,5. Егер екі прогрессияның үшінші мүшелері өзара тең екендігі белгілі болса, екінші прогрессия мүшелерінің қосындысын табыңыз.", "a": ["14"]}, {"l": "B", "q": "Егер оның бірінші мүшесі 69-ға тең болса, ал алғашқы он мүшесінің қосындысы одан кейінгі осы прогрессияның жиырма мүшесінің қосындысына тең болса, арифметикалық прогрессияның айырмасын табыңыз.", "a": ["-2"]}, {"l": "C", "q": "Арифметикалық прогрессияның бірінші мүшесі 2-ге тең, ал екінші және үшінші мүшелері сәйкесінше тізбектес екі натурал сандардың квадраттарына тең. Осы прогрессияның айырмасын табыңыз.", "a": ["7"]}, {"l": "C", "q": "x₁ және x₂ — x² − 4x + a = 0 теңдеуінің түбірлері; x₃ және x₄ — x² − 12x + b = 0 теңдеуінің түбірлері екендігі белгілі. x₁, x₂, x₃, x₄ сандары арифметикалық прогрессия болып табылады. a·b табыңыз.", "a": ["105"]}, {"l": "C", "q": "Арифметикалық прогрессияның алғашқы үш мүшесінің қосындысы 30-ға тең, ал осы прогрессияның бірінші және екінші мүшелерінің квадраттарының қосындысы 116-ға тең. Егер оның бесінші мүшесі 13-ке бүтіндей бөлінетіндігі белгілі болса, осы прогрессияның бірінші мүшесін табыңыз.", "a": ["-4"]}, {"l": "C", "q": "a₇ − a₃ = 8 және a₂·a₇ = 75, мүшелері оң арифметикалық прогрессия берілген. (3d − 2a₁) мәнін көрсетіңіз.", "a": ["0"]}, {"l": "C", "q": "(d > 0) a₃·a₄ = 80 және a₂/a₅ = 2 арифметикалық прогрессиясы берілген. Осы прогрессияда модульдері 10-нан аспайтын қанша мүше бар екендігін анықтаңыз.", "a": ["11"]}],
+'1.1':[
+{l:'A',q:'ЕҮОБ(42; 140; 882) табыңыз.',a:['14']},
+{l:'A',q:'999² есептеңіз.',a:['998001']},
+{l:'A',q:'Дөңес он екі бұрыштың қанша диагоналі бар?',a:['54']},
+{l:'B',q:'ЕКОЕ(54; 81; 135; 189) табыңыз.',a:['5670']},
+{l:'B',q:'71·72·73·…·79 көбейтіндісі қандай цифрмен аяқталады?',a:['0']},
+{l:'C',q:'1/(1·2)+1/(2·3)+…+1/(99·100) қосындысын табыңыз (жай бөлшек, мысалы 3/4).',a:['99/100','0.99']}]};
+
+/* ========== САҚТАУ (Firebase / localStorage) ========== */
+const CFG=!!FIREBASE_CONFIG.apiKey;let fb,auth,db;
+if(CFG){fb=firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore()}
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const LP=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const store={
+  async signUp(n,e,p){
+    if(CFG){const c=await auth.createUserWithEmailAndPassword(e,p);await db.doc('users/'+c.user.uid).set({name:n,email:e.toLowerCase(),created:Date.now()});return{uid:c.user.uid,email:e,name:n}}
+    const U=LS('mu')||{};if(U[e])throw{message:'Бұл email тіркелген'};U[e]={uid:e,email:e,name:n,pw:p};LP('mu',U);LP('mcur',e);return U[e];
+  },
+  async signIn(e,p){
+    if(CFG){const c=await auth.signInWithEmailAndPassword(e,p);const s=await db.doc('users/'+c.user.uid).get();return{uid:c.user.uid,email:e,name:(s.data()||{}).name||e}}
+    const u=(LS('mu')||{})[e];if(!u||u.pw!==p)throw{message:'Email немесе құпиясөз қате'};LP('mcur',e);return u;
+  },
+  async cur(){
+    if(CFG)return new Promise(r=>auth.onAuthStateChanged(async u=>{if(!u)return r(null);const s=await db.doc('users/'+u.uid).get();r({uid:u.uid,email:u.email,name:(s.data()||{}).name||u.email})}));
+    const e=LS('mcur');return e?(LS('mu')||{})[e]:null;
+  },
+  async out(){if(CFG)await auth.signOut();else LP('mcur',null)},
+  async save(uid,id,d){if(CFG)await db.doc(`users/${uid}/attempts/${id}`).set(d);else{const A=LS('ma')||{};(A[uid]=A[uid]||{})[id]=d;LP('ma',A)}},
+  async attempts(uid){
+    if(CFG){const s=await db.collection(`users/${uid}/attempts`).get();const o={};s.forEach(d=>o[d.id]=d.data());return o}
+    return (LS('ma')||{})[uid]||{};
+  },
+  async addAsg(d){if(CFG){await db.collection('assignments').add(d);return}const A=LS('masg')||[];d.id='a'+Date.now();A.push(d);LP('masg',A)},
+  async asgs(){if(CFG){const s=await db.collection('assignments').get();return s.docs.map(d=>({id:d.id,...d.data()}))}return LS('masg')||[]},
+  async delAsg(id){if(CFG)await db.doc('assignments/'+id).delete();else LP('masg',(LS('masg')||[]).filter(x=>x.id!==id))},
+  async saveFb(uid,id,d){if(CFG)await db.doc(`users/${uid}/feedback/${id}`).set(d);else{const F=LS('mfb')||{};(F[uid]=F[uid]||{})[id]=d;LP('mfb',F)}},
+  async fbs(uid){if(CFG){const s=await db.collection(`users/${uid}/feedback`).get();const o={};s.forEach(d=>o[d.id]=d.data());return o}return (LS('mfb')||{})[uid]||{}},
+  async students(){
+    if(CFG){const s=await db.collection('users').get();return s.docs.map(d=>({uid:d.id,...d.data()}))}
+    return Object.values(LS('mu')||{});
+  }
+};
+
+/* ========== КӨМЕКШІ ФУНКЦИЯЛАР ========== */
+const $=i=>document.getElementById(i),V=$('v');
+const h=(t,a,...k)=>{const e=document.createElement(t);for(const x in a||{})x==='on'?Object.assign(e,a[x]):x==='class'?e.className=a[x]:e.setAttribute(x,a[x]);k.flat().filter(c=>c!==null&&c!==undefined&&c!==false).forEach(c=>e.append(c.nodeType?c:document.createTextNode(c)));return e};
+const norm=s=>String(s).replace(/[−–—]/g,'-').toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+const toast=msg=>{const el=$('toast');el.textContent=msg;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),2400)};
+const fmtDate=ts=>{if(!ts)return '—';const d=new Date(ts);return d.toLocaleDateString('kk-KZ',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})};
+const downloadCSV=(rows,name)=>{
+  const csv='﻿'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('
+');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();
+};
+
+let me=null,mine={},mineFb={},asg=[];
+let tCache={students:null,attempts:{},fbs:{},asgs:null};
+const isT=()=>me&&me.email.toLowerCase()===TEACHER_EMAIL.toLowerCase();
+const solved=id=>Object.keys(mine).filter(k=>k.startsWith(id+'_')&&mine[k].ok).length;
+const tot=id=>(PROBLEMS[id]||[]).length;
+const QUICK_COMMENTS=['Жарайсың, дұрыс шешілді','Таңбадан қате кеткен','Формуланы қайта тексер','Есептеуді қайта орында'];
+
+/* ========== КІРУ / ТІРКЕЛУ ========== */
+function login(reg){
+  V.innerHTML='';$('roleTag').hidden=true;
+  const err=h('div',{class:'err'});
+  const n=h('input',{placeholder:'Аты-жөні (мысалы: Айдос Нұрлан)'});
+  const e=h('input',{type:'email',placeholder:'Email'});
+  const p=h('input',{type:'password',placeholder:'Құпиясөз (6+ таңба)'});
+  const submit=async()=>{
+    err.textContent='';
+    try{
+      if(reg&&!n.value.trim())throw{message:'Аты-жөніңізді жазыңыз'};
+      me=reg?await store.signUp(n.value.trim(),e.value.trim(),p.value):await store.signIn(e.value.trim(),p.value);
+      await start();
+    }catch(x){err.textContent=x.message||'Қате шықты'}
+  };
+  p.onkeydown=ev=>{if(ev.key==='Enter')submit()};
+  const card=h('div',{class:'panel narrow'},
+    h('div',{class:'panel-head'},h('h2',{},reg?'Жаңа аккаунт ашу':'Жүйеге кіру')),
+    h('div',{class:'pad form-grid'},
+      ...(reg?[h('div',{class:'field'},h('label',{},'Аты-жөні'),n)]:[]),
+      h('div',{class:'field'},h('label',{},'Email'),e),
+      h('div',{class:'field'},h('label',{},'Құпиясөз'),p),
+      err,
+      h('button',{class:'btn pri',on:{onclick:submit}},reg?'Тіркелу':'Кіру'),
+      h('button',{class:'btn',on:{onclick:()=>login(!reg)}},reg?'Аккаунтым бар — кіру':'Аккаунт жоқ — тіркелу')
+    )
+  );
+  if(!CFG)V.append(h('div',{class:'note narrow',style:'margin-top:0'},'Сынақ режимі: Firebase қосылмаған, деректер осы браузерде ғана сақталады.'));
+  V.append(card);
+}
+
+async function start(){
+  $('who').textContent=me.name;
+  $('out').hidden=false;
+  $('roleTag').hidden=!isT();
+  if(isT())return teacher('s');
+  [mine,mineFb,asg]=await Promise.all([store.attempts(me.uid),store.fbs(me.uid),store.asgs()]);
+  home();
+}
+
+/* ========== ОҚУШЫ РЕЖИМІ ========== */
+const asgStat=a=>{let n=0,d=0;(PROBLEMS[a.topic]||[]).forEach((p,i)=>{if(a.levels.includes(p.l)){n++;if(mine[a.topic+'_'+i]&&mine[a.topic+'_'+i].ok)d++}});return[d,n]};
+
+function home(){
+  V.innerHTML='';
+  let all=0,ok=0;TOP.forEach(t=>{all+=tot(t.id);ok+=solved(t.id)});
+  const fn=Object.values(mineFb),rd=fn.filter(f=>f.status==='redo').length;
+  V.append(h('div',{class:'kpis'},
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Орындалды'),h('div',{class:'val num'},`${ok} / ${all}`),h('div',{class:'sub'},all?`${Math.round(ok/all*100)}% дайын`:'—')),
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Белсенді тапсырмалар'),h('div',{class:'val num'},String(asg.length)),h('div',{class:'sub'},asg.length?'мұғалім берген':'әзірге жоқ')),
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Тексерілген жауаптар'),h('div',{class:'val num'},String(fn.length)),h('div',{class:'sub'},rd?`${rd} қайта орындау керек`:'бәрі қалыпты'))
+  ));
+
+  if(asg.length){
+    const c=h('div',{class:'panel'},h('div',{class:'panel-head'},h('h2',{},'Мұғалім тапсырмалары')));
+    [...asg].sort((a,b)=>b.created-a.created).forEach(a=>{
+      const t=TOP.find(x=>x.id===a.topic),[d,n]=asgStat(a),done=n&&d===n;
+      c.append(h('div',{class:'row',on:{onclick:()=>topic(t,a.levels[0])}},
+        h('div',{class:'chk'+(done?' on':'')},done?'✓':''),
+        h('span',{class:'title'},(a.title?a.title+' — ':'')+t.name),
+        h('span',{class:'meta'},a.levels.join('/')+' деңгей'+(a.due?' · '+a.due:'')),
+        h('span',{class:'meta num'},n?`${d}/${n}`:'—')
+      ));
+    });
+    V.append(c);
+  }
+
+  SEC.forEach((s,i)=>{
+    const c=h('div',{class:'panel'},h('div',{class:'panel-head'},h('h2',{},h('span',{class:'sec-num'},String(i+1)),s[0])));
+    TOP.filter(t=>t.sec===i).forEach(t=>{
+      const n=tot(t.id),d=solved(t.id),done=n&&d===n;
+      c.append(h('div',{class:'row',on:{onclick:()=>topic(t)}},
+        h('div',{class:'chk'+(done?' on':'')},done?'✓':''),
+        h('span',{class:'title'},`${t.id}. ${t.name}`),
+        h('span',{class:'meta num'},n?`${d}/${n}`:'жақында')
+      ));
+    });
+    V.append(c);
+  });
+}
+
+function topic(t,lv){
+  V.innerHTML='';const ps=PROBLEMS[t.id]||[];lv=lv||'A';
+  V.append(h('button',{class:'btn sm back',on:{onclick:home}},'← Тақырыптар'));
+  V.append(h('div',{class:'page-title'},h('h2',{},`${t.id}. ${t.name}`)));
+  if(!ps.length){V.append(h('div',{class:'note info'},'Бұл тақырыптың есептері әлі қосылмаған.'));return}
+  const tabs=h('div',{class:'tabs'});
+  ['A','B','C'].forEach(L=>{
+    const idx=ps.map((p,i)=>[p,i]).filter(x=>x[0].l===L);if(!idx.length)return;
+    const okCount=idx.filter(x=>mine[t.id+'_'+x[1]]&&mine[t.id+'_'+x[1]].ok).length;
+    tabs.append(h('button',{class:'tab'+(L===lv?' on':''),on:{onclick:()=>topic(t,L)}},`${L} деңгей (${okCount}/${idx.length})`));
+  });
+  V.append(tabs);
+
+  const card=h('div',{class:'panel'});
+  ps.forEach((p,i)=>{
+    if(p.l!==lv)return;
+    const id=t.id+'_'+i,m=mine[id];
+    const inp=h('input',{placeholder:'Жауабыңыз',value:m&&m.ans||''});
+    const status=h('span',{class:'st '+(m?(m.ok?'ok':'no'):'')},m?(m.ok?'Дұрыс':'Қате'):'');
+    const row=h('div',{class:'prob'+(m?(m.ok?' ok':' no'):'')});
+    const check=async()=>{
+      if(!inp.value.trim())return;
+      const ok=p.a.some(a=>norm(a)===norm(inp.value));
+      const d={t:t.id,i,l:p.l,ans:inp.value.trim(),ok,ts:Date.now(),tries:((mine[id]||{}).tries||0)+1};
+      mine[id]=d;row.className='prob '+(ok?'ok':'no');
+      status.className='st '+(ok?'ok':'no');status.textContent=ok?'Дұрыс':'Қате, қайта көріңіз';
+      try{await store.save(me.uid,id,d)}catch(e){status.textContent='Сақталмады: '+e.message}
+    };
+    inp.onkeydown=e=>{if(e.key==='Enter')check()};
+    row.append(
+      h('div',{class:'prob-q'},h('span',{class:'lv '+p.l},p.l),h('b',{},`${i+1}. `),p.q),
+      h('div',{class:'prob-act'},inp,h('button',{class:'btn pri',on:{onclick:check}},'Тексеру'),m||status.textContent?status:null)
+    );
+    if(mineFb[id]){
+      const f=mineFb[id];
+      row.append(h('div',{class:'fb-inline'+(f.status==='redo'?' redo':'')},
+        h('b',{},f.status==='ok'?'Мұғалім қабылдады':'Қайта орындаңыз'),
+        f.comment?': '+f.comment:''
+      ));
+    }
+    card.append(row);
+  });
+  V.append(card);
+}
+
+/* ========== МҰҒАЛІМ РЕЖИМІ ========== */
+async function loadTeacherData(force){
+  if(!force&&tCache.students)return tCache;
+  const [allU,asgs]=await Promise.all([store.students(),store.asgs()]);
+  const students=allU.filter(s=>s.email.toLowerCase()!==TEACHER_EMAIL.toLowerCase());
+  const attempts={},fbs={};
+  await Promise.all(students.map(async s=>{
+    const [a,f]=await Promise.all([store.attempts(s.uid),store.fbs(s.uid)]);
+    attempts[s.uid]=a;fbs[s.uid]=f;
+  }));
+  tCache={students,attempts,fbs,asgs};
+  return tCache;
+}
+
+async function teacher(tab,force){
+  tab=tab||'s';
+  V.innerHTML='<div class="muted" style="padding:20px 0">Деректер жүктелуде...</div>';
+  const data=await loadTeacherData(force);
+  V.innerHTML='';
+
+  const header=h('div',{class:'page-title'},
+    h('h2',{},'Мұғалім панелі'),
+    h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},
+      h('button',{class:'btn sm',on:{onclick:()=>teacher(tab,true)}},'Жаңарту'),
+      tab==='s'?h('button',{class:'btn sm',on:{onclick:()=>exportAllCSV(data)}},'CSV жүктеу'):null
+    )
+  );
+  V.append(header);
+
+  V.append(h('div',{class:'tabs'},
+    h('button',{class:'tab'+(tab==='s'?' on':''),on:{onclick:()=>teacher('s')}},`Оқушылар (${data.students.length})`),
+    h('button',{class:'tab'+(tab==='a'?' on':''),on:{onclick:()=>teacher('a')}},`Тапсырмалар (${data.asgs.length})`)
+  ));
+
+  if(tab==='a')return asgPage(data);
+  studentsPage(data);
+}
+
+function exportAllCSV(data){
+  const rows=[['Оқушы','Email','Дұрыс','Барлық әрекет','Дәлдік (%)','A деңгей','B деңгей','C деңгей','Соңғы белсенділік']];
+  data.students.forEach(s=>{
+    const A=Object.values(data.attempts[s.uid]||{}),ok=A.filter(x=>x.ok);
+    const by=L=>ok.filter(x=>x.l===L).length;
+    const acc=A.length?Math.round(ok.length/A.length*100):0;
+    const last=A.length?Math.max(...A.map(x=>x.ts||0)):0;
+    rows.push([s.name||'',s.email,ok.length,A.length,acc,by('A'),by('B'),by('C'),last?fmtDate(last):'—']);
+  });
+  downloadCSV(rows,'matematika_natizhe.csv');
+  toast('CSV файл жүктелді');
+}
+
+function studentsPage(data){
+  const S=data.students;
+  let totalAtt=0,totalOk=0,redoCount=0;
+  S.forEach(s=>{
+    const A=Object.values(data.attempts[s.uid]||{});
+    totalAtt+=A.length;totalOk+=A.filter(x=>x.ok).length;
+    Object.values(data.fbs[s.uid]||{}).forEach(f=>{if(f.status==='redo')redoCount++});
+  });
+  const avgAcc=totalAtt?Math.round(totalOk/totalAtt*100):0;
+
+  V.append(h('div',{class:'kpis'},
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Оқушы саны'),h('div',{class:'val num'},String(S.length)),h('div',{class:'sub'},'тіркелген')),
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Дұрыс / Әрекет'),h('div',{class:'val num'},`${totalOk} / ${totalAtt}`),h('div',{class:'sub'},`орташа дәлдік ${avgAcc}%`)),
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Қайта орындауға'),h('div',{class:'val num'},String(redoCount)),h('div',{class:'sub'},'пікір берілген')),
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Белсенді тапсырма'),h('div',{class:'val num'},String(data.asgs.length)),h('div',{class:'sub'},'барлық оқушыға'))
+  ));
+
+  if(!S.length){V.append(h('div',{class:'note info'},'Әзірге оқушы тіркелмеген. Оқушылар тіркелген соң нәтижелері осында шығады.'));return}
+
+  const q=h('input',{type:'search',class:'grow',placeholder:'Оқушыны іздеу (аты-жөні немесе email)...'});
+  const sort=h('select',{},
+    h('option',{value:'ok'},'Сұрыптау: дұрыс жауап бойынша'),
+    h('option',{value:'acc'},'Сұрыптау: дәлдік (%) бойынша'),
+    h('option',{value:'last'},'Сұрыптау: соңғы белсенділік'),
+    h('option',{value:'name'},'Сұрыптау: аты-жөні (А–Я)')
+  );
+  V.append(h('div',{class:'toolbar'},q,sort));
+
+  const tbHost=h('div',{class:'panel sc'});
+  V.append(tbHost);
+
+  const render=()=>{
+    const term=q.value.trim().toLowerCase();
+    let list=S.map(s=>{
+      const A=Object.values(data.attempts[s.uid]||{}),ok=A.filter(x=>x.ok);
+      const by=L=>ok.filter(x=>x.l===L).length;
+      const acc=A.length?Math.round(ok.length/A.length*100):0;
+      const last=A.length?Math.max(...A.map(x=>x.ts||0)):0;
+      return {s,A,ok:ok.length,att:A.length,acc,a:by('A'),b:by('B'),c:by('C'),last};
+    }).filter(x=>!term||(x.s.name||'').toLowerCase().includes(term)||(x.s.email||'').toLowerCase().includes(term));
+
+    if(sort.value==='ok')list.sort((x,y)=>y.ok-x.ok);
+    else if(sort.value==='acc')list.sort((x,y)=>y.acc-x.acc);
+    else if(sort.value==='last')list.sort((x,y)=>y.last-x.last);
+    else list.sort((x,y)=>(x.s.name||x.s.email).localeCompare(y.s.name||y.s.email,'kk'));
+
+    const tb=h('table',{},
+      h('thead',{},h('tr',{},...['Оқушы','Нәтиже','Дәлдік','A','B','C','Соңғы рет',''].map(x=>h('th',{},x)))),
+      h('tbody',{},...list.map(x=>h('tr',{},
+        h('td',{},h('div',{style:'font-weight:600'},x.s.name||x.s.email),h('div',{class:'muted',style:'font-size:12px'},x.s.email)),
+        h('td',{class:'num'},`${x.ok} / ${x.att}`),
+        h('td',{},h('div',{class:'num',style:'font-weight:600;margin-bottom:3px'},`${x.acc}%`),h('div',{class:'pbar'+(x.acc>=70?' ok':'')},h('i',{style:`width:${x.acc}%`}))),
+        h('td',{class:'num'},String(x.a)),
+        h('td',{class:'num'},String(x.b)),
+        h('td',{class:'num'},String(x.c)),
+        h('td',{class:'muted',style:'white-space:nowrap;font-size:12.5px'},x.last?fmtDate(x.last):'—'),
+        h('td',{style:'text-align:right'},h('button',{class:'btn sm pri',on:{onclick:()=>detail(x.s,data)}},'Тексеру'))
+      )))
+    );
+    tbHost.innerHTML='';
+    tbHost.append(list.length?tb:h('div',{class:'pad muted'},'Іздеу бойынша оқушы табылмады.'));
+  };
+  q.oninput=render;sort.onchange=render;render();
+}
+
+function asgPage(data){
+  const S=data.students;
+  const sel=h('select',{});
+  TOP.forEach(t=>sel.append(h('option',{value:t.id},`${t.id} ${t.name} (${tot(t.id)} есеп)`)));
+  const due=h('input',{type:'date'});
+  const ttl=h('input',{placeholder:'Мысалы: Апталық қайталау №1'});
+  const msg=h('div',{class:'err'});
+  const lv=['A','B','C'].map(L=>{const c=h('input',{type:'checkbox',value:L});c.checked=true;return c});
+
+  V.append(h('div',{class:'panel'},
+    h('div',{class:'panel-head'},h('h2',{},'Жаңа тапсырма тағайындау')),
+    h('div',{class:'pad form-grid'},
+      h('div',{class:'form-row'},
+        h('div',{class:'field'},h('label',{},'Тақырып'),sel),
+        h('div',{class:'field'},h('label',{},'Тапсырма атауы (міндетті емес)'),ttl)
+      ),
+      h('div',{class:'form-row'},
+        h('div',{class:'field'},h('label',{},'Деңгейлер'),h('div',{class:'chk-group'},...lv.map(c=>h('label',{class:'chk-pill'},c,`${c.value} деңгей`)))),
+        h('div',{class:'field'},h('label',{},'Мерзімі'),due)
+      ),
+      msg,
+      h('div',{},h('button',{class:'btn pri',on:{onclick:async()=>{
+        const levels=lv.filter(c=>c.checked).map(c=>c.value);
+        if(!levels.length){msg.textContent='Кемінде бір деңгей таңдаңыз';return}
+        try{
+          await store.addAsg({topic:sel.value,levels,due:due.value,title:ttl.value.trim(),created:Date.now()});
+          toast('Тапсырма берілді');teacher('a',true);
+        }catch(e){msg.textContent=e.message}
+      }}},'Тапсырма беру'))
+    )
+  ));
+
+  const AS=[...data.asgs].sort((a,b)=>b.created-a.created);
+  if(!AS.length){V.append(h('div',{class:'note info'},'Әзірге тапсырма берілмеген.'));return}
+
+  AS.forEach(a=>{
+    const t=TOP.find(x=>x.id===a.topic),ps=PROBLEMS[a.topic]||[];
+    const n=ps.filter(p=>a.levels.includes(p.l)).length;
+    const finished=S.filter(s=>n&&ps.filter((p,i)=>a.levels.includes(p.l)&&data.attempts[s.uid][a.topic+'_'+i]&&data.attempts[s.uid][a.topic+'_'+i].ok).length===n).length;
+
+    const c=h('div',{class:'panel'},
+      h('div',{class:'panel-head'},
+        h('div',{},
+          h('h3',{},(a.title?a.title+' — ':'')+(t?`${t.id}. ${t.name}`:a.topic)),
+          h('div',{class:'muted',style:'font-size:12px'},`${a.levels.join('/')} деңгей · ${n} есеп`+(a.due?` · мерзімі: ${a.due}`:'')+` · толық аяқтаған: ${finished}/${S.length}`)
+        ),
+        h('button',{class:'btn sm danger',on:{onclick:async()=>{
+          if(!confirm('Осы тапсырманы өшіресіз бе?'))return;
+          await store.delAsg(a.id);toast('Тапсырма өшірілді');teacher('a',true);
+        }}},'Өшіру')
+      )
+    );
+    if(!S.length)c.append(h('div',{class:'pad muted'},'Оқушылар жоқ'));
+    S.forEach(s=>{
+      const d=ps.filter((p,i)=>a.levels.includes(p.l)&&data.attempts[s.uid][a.topic+'_'+i]&&data.attempts[s.uid][a.topic+'_'+i].ok).length;
+      const pct=n?Math.round(d/n*100):0,done=n&&d===n;
+      c.append(h('div',{class:'row static'},
+        h('div',{class:'chk'+(done?' on':'')},done?'✓':''),
+        h('span',{class:'title'},s.name||s.email),
+        h('div',{class:'pbar'+(done?' ok':'')},h('i',{style:`width:${pct}%`})),
+        h('span',{class:'meta num',style:'min-width:52px;text-align:right'},`${d}/${n}`)
+      ));
+    });
+    V.append(c);
+  });
+}
+
+async function detail(s,data){
+  const A=data.attempts[s.uid]||{},F=data.fbs[s.uid]||{};
+  V.innerHTML='';
+  V.append(h('button',{class:'btn sm back',on:{onclick:()=>teacher('s')}},'← Оқушылар тізімі'));
+
+  const entries=Object.entries(A).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+  const okCount=entries.filter(([,x])=>x.ok).length;
+  const acc=entries.length?Math.round(okCount/entries.length*100):0;
+
+  V.append(h('div',{class:'page-title'},
+    h('div',{},h('h2',{},s.name||s.email),h('div',{class:'muted'},s.email)),
+    h('button',{class:'btn sm',on:{onclick:()=>{
+      const rows=[['Тақырып','Деңгей','Есеп','Оқушы жауабы','Дұрыс жауап','Әрекет саны','Авто баға','Мұғалім күйі','Пікір','Уақыты']];
+      entries.forEach(([id,x])=>{
+        const t=TOP.find(z=>z.id===x.t),p=(PROBLEMS[x.t]||[])[x.i],f=F[id]||{};
+        rows.push([t?`${t.id} ${t.name}`:x.t,x.l||'',p?p.q:'#'+(x.i+1),x.ans,p?p.a[0]:'',x.tries||1,x.ok?'Дұрыс':'Қате',f.status==='ok'?'Қабылданды':f.status==='redo'?'Қайта орындау':'—',f.comment||'',fmtDate(x.ts)]);
+      });
+      downloadCSV(rows,`${(s.name||'student').replace(/\s+/g,'_')}_esep.csv`);
+      toast('Оқушы есебі жүктелді');
+    }}},'CSV жүктеу')
+  ));
+
+  V.append(h('div',{class:'kpis'},
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Орындалған есеп'),h('div',{class:'val num'},String(entries.length))),
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Дұрыс'),h('div',{class:'val num'},String(okCount))),
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Қате'),h('div',{class:'val num'},String(entries.length-okCount))),
+    h('div',{class:'kpi'},h('div',{class:'lbl'},'Дәлдік'),h('div',{class:'val num'},`${acc}%`))
+  ));
+
+  if(!entries.length){V.append(h('div',{class:'note info'},'Бұл оқушы әзірге ешбір есеп шығармаған.'));return}
+
+  const fStatus=h('select',{},
+    h('option',{value:'all'},'Барлық жауаптар'),
+    h('option',{value:'no'},'Тек қате жауаптар'),
+    h('option',{value:'ok'},'Тек дұрыс жауаптар'),
+    h('option',{value:'redo'},'Қайта орындауға жіберілген')
+  );
+  const fLevel=h('select',{},
+    h('option',{value:'all'},'Барлық деңгей'),
+    h('option',{value:'A'},'A деңгей'),
+    h('option',{value:'B'},'B деңгей'),
+    h('option',{value:'C'},'C деңгей')
+  );
+  V.append(h('div',{class:'toolbar'},fStatus,fLevel));
+
+  const host=h('div',{class:'panel sc'});
+  V.append(host);
+
+  const render=()=>{
+    const stF=fStatus.value,lvF=fLevel.value;
+    const filtered=entries.filter(([id,x])=>{
+      const fb=F[id];
+      if(stF==='no'&&x.ok)return false;
+      if(stF==='ok'&&!x.ok)return false;
+      if(stF==='redo'&&(!fb||fb.status!=='redo'))return false;
+      if(lvF!=='all'&&x.l!==lvF)return false;
+      return true;
+    });
+
+    if(!filtered.length){host.innerHTML='';host.append(h('div',{class:'pad muted'},'Таңдалған сүзгі бойынша есеп жоқ.'));return}
+
+    const tb=h('table',{},
+      h('thead',{},h('tr',{},...['Тақырып / Есеп','Оқушы жауабы','Авто','Мұғалім тексеруі'].map(x=>h('th',{},x)))),
+      h('tbody',{},...filtered.map(([id,x])=>{
+        const t=TOP.find(z=>z.id===x.t),p=(PROBLEMS[x.t]||[])[x.i],f=F[id]||{};
+        const cm=h('textarea',{rows:'1',placeholder:'Пікір жазыңыз...',value:f.comment||''});
+        cm.value=f.comment||'';
+        const st=h('select',{style:'padding:5px 8px;font-size:12.5px'},
+          h('option',{value:'ok'},'Қабылдау'),
+          h('option',{value:'redo'},'Қайта орындау')
+        );
+        st.value=f.status||(x.ok?'ok':'redo');
+        const sv=h('button',{class:'btn sm pri',on:{onclick:async()=>{
+          const payload={comment:cm.value.trim(),status:st.value,ts:Date.now()};
+          try{await store.saveFb(s.uid,id,payload);F[id]=payload;toast('Сақталды')}catch(e){toast('Қате: '+e.message)}
+        }}},'Сақтау');
+
+        return h('tr',{},
+          h('td',{class:'q-cell'},
+            h('div',{style:'margin-bottom:4px'},h('span',{class:'lv '+(x.l||'A')},x.l||'—'),h('b',{},t?`${t.id}. ${t.name}`:x.t)),
+            h('div',{},p?p.q:'#'+(x.i+1)),
+            h('div',{class:'muted',style:'font-size:11.5px;margin-top:3px'},fmtDate(x.ts))
+          ),
+          h('td',{},
+            h('div',{style:'font-weight:600'},x.ans),
+            p?h('div',{class:'ans-ref'},`Кілт: ${p.a[0]}`):null,
+            x.tries>1?h('div',{class:'muted',style:'font-size:11.5px'},`${x.tries} әрекет`):null
+          ),
+          h('td',{},h('span',{class:'st '+(x.ok?'ok':'no')},x.ok?'Дұрыс':'Қате')),
+          h('td',{style:'min-width:250px'},
+            cm,
+            h('div',{class:'quick-chips'},...QUICK_COMMENTS.map(txt=>h('button',{type:'button',class:'qchip',on:{onclick:()=>{cm.value=txt}}},txt))),
+            h('div',{style:'display:flex;gap:6px;margin-top:6px;align-items:center'},st,sv)
+          )
+        );
+      }))
+    );
+    host.innerHTML='';host.append(tb);
+  };
+  fStatus.onchange=render;fLevel.onchange=render;render();
+}
+
+/* ========== БАСТАУ ЖӘНЕ ТАҚЫРЫП ========== */
+$('out').onclick=async()=>{await store.out();me=null;tCache={students:null,attempts:{},fbs:{},asgs:null};$('who').textContent='';$('out').hidden=true;$('roleTag').hidden=true;login(false)};
+const th=t=>document.documentElement.dataset.theme=t;
+th((()=>{try{return localStorage.getItem('mth')}catch(e){}})()||'light');
+$('th').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';th(t);try{localStorage.setItem('mth',t)}catch(e){}};
+(async()=>{me=await store.cur();me?start():login(false)})();
+</script>
+</body>
+</html>
